@@ -1,0 +1,23 @@
+body {
+    background-color: #191c29;
+    color: #eeeeee;
+}
+
+h1, h2, h3 {
+    color: #a8a4a4;
+}
+
+#title {
+    font-size: 4rem;
+    text-align: center;
+}
+
+button {
+    background-color: #373636;
+    color: #eeeeee;
+}
+
+button:hover {
+    background-color: #000000;
+    color: #eeeeee;
+}

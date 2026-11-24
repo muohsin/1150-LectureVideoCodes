@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<h1>Sandwich recipe Search</h1>
+
+<p>Enter an ingredient and we'll find a sandwich that uses that ingredient.</p>
+
+<form action="/search">
+  <label for="ingredient">Ingredient</label>
+  <input name="ingredient" id="ingredient" type="search">
+
+  <label for="servings">Number of Servings</label>
+  <input name="servings" id="servings" type="number" value="1" min="1" max="50">
+
+  <button type="submit">Search</button>
+
+</form>
+
+{% endblock %}
