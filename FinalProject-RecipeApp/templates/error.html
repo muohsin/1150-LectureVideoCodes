@@ -9,11 +9,18 @@
 <!--</body>-->
 <!--</html>-->
 
+
+<!-- Use the main website layout from base.html. -->
 {% extends 'base.html' %}
+
+<!-- Start the content section of the error page. -->
 {% block content %}
 
+<!-- Display the error page heading. -->
 <h1>Error</h1>
 
+<!-- Show the error message sent from the Python application. -->
 <p>Sorry, there was an error: {{ error }}</p>
 
+<!-- End the content section. -->
 {% endblock %}

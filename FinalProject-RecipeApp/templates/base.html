@@ -1,22 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <!-- Set the character encoding so the page displays text correctly. -->
     <meta charset="UTF-8">
+
+    <!-- Set the title that appears on the browser tab. -->
     <title>Sandwich Recipes</title>
 
+    <!-- Load Water.css to give the website a simple, clean design. -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/light.css">
+
+    <!-- Connect our own CSS file to customize the website. -->
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 
 </head>
 
-
 <body>
 
-<h1 id="title">Sandwich Recipes</h1>
+    <!-- Display the main heading at the top of the website. -->
+    <h1 id="title">Sandwich Recipes</h1>
 
-{% block content %} {% endblock %}
-
-
+    <!-- Other HTML pages will display their content in this section. -->
+    {% block content %} {% endblock %}
 
 </body>
 </html>

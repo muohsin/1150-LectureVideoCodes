@@ -1,28 +1,44 @@
+
+<!-- Use the main website layout from base.html. -->
 {% extends 'base.html' %}
+
+<!-- Start the content section of the page. -->
 {% block content %}
 
+<!-- Display the name of the sandwich recipe. -->
 <h1>{{ recipe.name }}</h1>
 
+<!-- Show the ingredient the user searched for. -->
 <h2>Ingredients: {{ ingredient }}</h2>
-<h2>Number of Servings: {{ servings}}</h2>
 
+<!-- Show how many servings the user requested. -->
+<h2>Number of Servings: {{ servings }}</h2>
+
+<!-- Display the list of ingredients and their quantities. -->
 <h2>Ingredients</h2>
 
 <ul>
-{% for ingredient, quantity in recipe.ingredients.items() %}
-    <li>{{ quantity }} {{ ingredient }}</li>
-{% endfor %}
+    <!-- Go through each ingredient and its adjusted quantity. -->
+    {% for ingredient, quantity in recipe.ingredients.items() %}
+        <li>{{ quantity }} {{ ingredient }}</li>
+    {% endfor %}
 </ul>
 
+<!-- Display the cooking instructions for the sandwich. -->
 <h2>Instructions</h2>
 
 <ul>
-{% for step in recipe.instructions %}
-    <li>{{ step }}</li>
-{% endfor %}
+    <!-- Go through each cooking step and display it. -->
+    {% for step in recipe.instructions %}
+        <li>{{ step }}</li>
+    {% endfor %}
 </ul>
 
+<!-- Display the sandwich picture from the recipe API. -->
 <img alt="{{ recipe.name }} sandwich" src="{{ recipe.image_url }}">
-<p>Image source: {{ recipe.attribution | safe }} </p>
 
+<!-- Display the source information for the recipe image. -->
+<p>Image source: {{ recipe.attribution | safe }}</p>
+
+<!-- End the content section. -->
 {% endblock %}

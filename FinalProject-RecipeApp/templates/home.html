@@ -1,21 +1,35 @@
+
+<!-- Use the main website layout from base.html. -->
 {% extends 'base.html' %}
+
+<!-- Start the content section of the homepage. -->
 {% block content %}
 
-
+<!-- Display the main heading of the recipe search page. -->
 <h1>Sandwich recipe Search</h1>
 
+<!-- Explain to users what they can search for. -->
 <p>Enter an ingredient and we'll find a sandwich that uses that ingredient.</p>
 
+<!-- Create a form that sends the user's information to the search page. -->
 <form action="/search">
-  <label for="ingredient">Ingredient</label>
-  <input name="ingredient" id="ingredient" type="search">
 
-  <label for="servings">Number of Servings</label>
-  <input name="servings" id="servings" type="number" value="1" min="1" max="50">
+    <!-- Label for the ingredient search box. -->
+    <label for="ingredient">Ingredient</label>
 
+    <!-- Allow the user to enter the ingredient they want to search for. -->
+    <input name="ingredient" id="ingredient" type="search">
 
-  <button type="submit">Search</button>
+    <!-- Label for the number of servings box. -->
+    <label for="servings">Number of Servings</label>
+
+    <!-- Let the user choose between 1 and 50 servings. -->
+    <input name="servings" id="servings" type="number" value="1" min="1" max="50">
+
+    <!-- Submit the form and search for a sandwich recipe. -->
+    <button type="submit">Search</button>
 
 </form>
 
+<!-- End the homepage content section. -->
 {% endblock %}
