@@ -11,15 +11,17 @@ url = 'https://recipe-1150.uc.r.appspot.com/search'
 
 def search_sandwich_recipe(search_ingredient):
 
+    result = {'recipe': None, 'error': None}
+
     try:
         # Send the ingredient to the API.
         response = requests.get(url, params={'query': search_ingredient})
 
         if response.status_code == 404:
-            return'No recipe found!'
+            result['error'] = 'No recipe found!'
 
         elif response.status_code == 400:
-            return'Bad request! Invalid or missing ingredient.'
+            result['error'] = 'Bad request! Invalid or missing ingredient.'
 
         else:
             # Convert the API response into Python data.
@@ -45,8 +47,10 @@ def search_sandwich_recipe(search_ingredient):
             # for step in instructions:
             #     print(step)
 
-            return recipe
+            result['recipe'] = recipe # error will still be NONE
 
     except RequestException as e:
         print(e)
-        return'Error making request to API'
+        result['error'] = 'Error making request to API'
+
+    return result

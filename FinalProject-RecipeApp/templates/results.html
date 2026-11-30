@@ -1,9 +1,28 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<h1>Results</h1>
+<h1>{{ recipe.name }}</h1>
 
-<p>Ingredients: {{ ingredient }}</p>
-<p>Number of Servings: {{ servings}}</p>
+<h2>Ingredients: {{ ingredient }}</h2>
+<h2>Number of Servings: {{ servings}}</h2>
+
+<h2>Ingredients</h2>
+
+<ul>
+{% for ingredient, quantity in recipe.ingredients.items() %}
+    <li>{{ quantity }} {{ ingredient }}</li>
+{% endfor %}
+</ul>
+
+<h2>Instructions</h2>
+
+<ul>
+{% for step in recipe.instructions %}
+    <li>{{ step }}</li>
+{% endfor %}
+</ul>
+
+<img alt="{{ recipe.name }} sandwich" src="{{ recipe.image_url }}">
+<p>Image source: {{ recipe.attribution | safe }} </p>
 
 {% endblock %}
