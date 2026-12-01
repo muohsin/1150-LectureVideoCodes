@@ -60,6 +60,10 @@ def search():
     # Print the recipe information to help us check the results.
     print(recipe)
 
+    # show all the available recipe fields
+    # print(recipe.keys())
+
+
     # Check if a recipe was found.
     if recipe:
 
