@@ -66,3 +66,15 @@ for ingredient, quantity in ingredients.items():
 print("\nFinal adjusted ingredients:")
 print(adjusted_ingredients)
 
+# Dictionary Review:
+#
+# 1. ingredients:
+# This dictionary stores the original ingredient names
+# and their quantities.
+#
+# 2. adjusted_ingredients:
+# This dictionary stores the new ingredient quantities
+# after calculating the number of servings.
+#
+# Both dictionaries help organize recipe information
+# using keys and values.
